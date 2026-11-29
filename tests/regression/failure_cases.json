@@ -1,0 +1,16 @@
+{
+  "generated": "seed",
+  "note": "SYNTHETIC SEED cases that prove the mechanism. Real cases are appended by `python -m tradeai.cli regression-export` as the bot paper-trades. A case here means: if this scenario recurs, the pre-trade screen MUST flag it.",
+  "cases": [
+    {"case_id": 0, "cause": "counter_trend_entry", "detail": "seed: long entered against trend_down", "strategy": "ema_cross",
+     "check_name": "seed_counter_trend_long",
+     "spec": {"all": [{"field": "strategy", "op": "==", "value": "ema_cross"}, {"field": "regime_trend", "op": "==", "value": "trend_down"}, {"field": "side", "op": "==", "value": 1}]},
+     "context": {"regime": "trend_down|mv", "regime_trend": "trend_down", "regime_vol": "mv", "side": 1, "strategy": "ema_cross", "adx14": 31.0, "atr_pct": 1.2},
+     "expect_flag": true},
+    {"case_id": 0, "cause": "stop_in_high_vol", "detail": "seed: mean-reversion stopped out in high-volatility regime", "strategy": "rsi_reversion",
+     "check_name": "seed_hv_reversion",
+     "spec": {"all": [{"field": "strategy", "op": "==", "value": "rsi_reversion"}, {"field": "regime_vol", "op": "==", "value": "hv"}]},
+     "context": {"regime": "range|hv", "regime_trend": "range", "regime_vol": "hv", "side": 1, "strategy": "rsi_reversion", "adx14": 12.0, "atr_pct": 2.9},
+     "expect_flag": true}
+  ]
+}
