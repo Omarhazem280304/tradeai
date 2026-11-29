@@ -1,0 +1,48 @@
+TradeAI - third-party notices
+=============================
+
+Ideas adapted from "trader-skill" (https://github.com/Jakeschincariol/trader-skill),
+reviewed at commit 5189e79b9a480755a3733ac9713f5353981dbe18 (2026-10-14).
+Licensed under the MIT License, Copyright (c) 2026 Jake Schincariol.
+
+What was adapted (concepts only; the code in this project is an independent re-implementation, no files copied):
+
+  trader-risk / trader-broker   ->  tradeai/execution.py, tradeai/risk.py
+      * a risk verdict is bound to a fingerprint of the EXACT order that was checked; an order modified afterwards is blocked
+      * the human approval must be an explicit "yes <id>" for that one order and is stored word for word
+        ("yes to all", "sure", or a yes naming another order are not accepted)
+      * minimum order size and a cash buffer as additional hard checks
+      * "a PASS only means the order may be shown to the user; it is never the user's yes"
+  trader-alerts                 ->  tradeai/alerts.py
+      * alerts are information only (they never trade) and ring once, re-arming after the condition clears
+  trader-budget (principles)    ->  position sizing stays inside explicit caps; nothing is sized from guessed numbers
+
+What was deliberately NOT adopted, because it targets US stocks / SEC data that this bot does not trade:
+13F copy-trading (trader-copycat), Congress disclosures (trader-pelosi), SEC XBRL analysis (trader-analyst),
+stock screener, tax-lot / wash-sale tracking (trader-tax), portfolio rebalancing, 8-K news monitor, the NYSE holiday
+calendar, the US-ticker-only asset check (it would reject crypto/FX), and the Alpaca/IBKR MCP set-up instructions.
+
+The MIT License text of the reviewed project follows, as required.
+
+------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Jake Schincariol
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
